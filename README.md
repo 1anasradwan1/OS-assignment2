@@ -1,5 +1,25 @@
 # OS-assignment2 
 
+
+
+# screenshots for the answers 
+
+
+
+
+<img width="1262" height="722" alt="image" src="https://github.com/user-attachments/assets/58f24fec-7164-427b-a9b5-c228e1efb406" />
+<img width="867" height="360" alt="image" src="https://github.com/user-attachments/assets/6977f33b-6c6c-4866-8aba-e0adffb63ce1" />
+
+
+
+
+
+
+
+
+
+
+
 ## Table of Contents
 
 - [Background](#background)
