@@ -1,8 +1,4 @@
-# OS-assignment2
-
-# OS Lab 5: Process Management, Linker and Loader
-
-Basic `fork()` and C-style development exercises for **CSE233 – Operating Systems** (Alamein International University). The project shows how processes are created and controlled on Linux, and what the linker and loader do when a C program is built and run.
+# OS-assignment2 
 
 ## Table of Contents
 
@@ -44,10 +40,10 @@ cd os-lab5-process-management
 |---|---|
 | `make` | Compiles all three C programs |
 | `make run` | Builds and runs every example |
-| `make run-fork` | Exercise 1: `fork()` |
-| `make run-linker` | Exercise 5: linking two files |
-| `make run-loader` | Exercise 6: `ldd` and the simple program |
-| `make run-process-control` | Exercises 2–4: background, pause, resume, kill |
+| `make run-fork` | `fork()` |
+| `make run-linker` |  linking two files |
+| `make run-loader` |  `ldd` and the simple program |
+| `make run-process-control` | background, pause, resume, kill |
 | `make clean` | Deletes compiled binaries |
 
 ### Example output
@@ -84,7 +80,7 @@ Both processes print one line, so you see two messages. The order can vary becau
 ### Exercises 2–4: `process_control.sh` (start, pause, resume, stop)
 
 | Step | Command | Explanation |
-|---|---|---|
+
 | Start in background | `sleep 300 &` | The `&` runs the command in the background so the shell stays usable. |
 | List jobs | `jobs` | Shows background jobs started from this shell. |
 | Find the PID | `ps aux \| grep sleep` | Lists processes and filters for `sleep`. |
@@ -153,4 +149,4 @@ The pipeline is: source code → translator (compiler) → object code → **lin
 
 ## License
 
-Released under the [MIT License](LICENSE).
+ [MIT License](LICENSE).
