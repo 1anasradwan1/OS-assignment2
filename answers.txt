@@ -1,0 +1,54 @@
+Anas Radwan 24100506
+
+1. The fork example (process.c)
+
+In this program I call fork() and store the result in a variable called pid. fork() makes a copy of the running process, so after that line there are two processes running the same code: the original one, called the parent, and the new one, called the child. The only way to tell them apart is the value fork() returns. The child gets 0, the parent gets the PID of the child, and if something went wrong it returns a negative number and no child is created.
+
+The program checks that value with if and else. If pid is 0 it prints that it is the child and shows its own PID using getpid(). If pid is bigger than 0 it prints that it is the parent. Otherwise it prints that the fork failed. Because both processes run the same code, the program prints two lines instead of one. The order of those lines is not fixed, because the operating system scheduler decides which process runs first.
+
+Sample output (the PIDs will be different on your machine):
+This is the parent process. PID: 265
+This is the child process. PID: 266
+
+
+2. Controlling a process from the terminal
+
+First I started a process in the background by typing sleep 300 followed by an ampersand. The ampersand tells the shell to keep the process running behind the scenes so I can still use the terminal. The shell prints the job number and the PID.
+
+Then I used the jobs command to list the background jobs of the current shell, and ps aux piped into grep to find the sleep process and its PID.
+
+To pause the process I sent it the STOP signal with the kill command. ps then showed the state T, which means stopped. To continue it I sent the CONT signal, and ps showed the state S again, which means it is running or sleeping normally. Finally I used kill with just the PID, which sends the default TERM signal and asks the process to end. Running ps and grep again printed nothing, so the process was gone.
+
+The main thing I learned is that kill does not always kill. It only sends a signal, and the type of signal decides what happens.
+
+
+3. The linking example (file1.c and file2.c)
+
+file1.c contains the function hello(), which prints "Hello from file1!". file2.c does not contain that function. It only has a declaration, void hello();, which tells the compiler that the function exists somewhere else, and then it calls hello() from main().
+
+Compiling the two files together with gcc file1.c file2.c and the output name output_program works, and running it prints "Hello from file1!". What happens is that each file is compiled into its own object file. In the object file of file2 the call to hello() is left open. Then the linker looks through the other object file, finds the real hello(), and connects the call to it.
+
+To see the linker's job clearly I also tried compiling file2.c alone. It fails with the message "undefined reference to hello". This is a linker error and not a compiler error, because the compiler accepted the declaration but the linker could not find the actual function.
+
+
+4. The loader example (role_of_loader.c)
+
+This is a very small program that only prints "This is a simple program." using printf. I used it to see what the loader has to bring into memory. Running ldd on the compiled program lists the shared libraries it needs. The list contains a small library called vdso that the kernel gives to every process, libc.so.6 which is the C standard library and provides printf, and the dynamic loader itself, which is the program that loads the other libraries.
+
+Even a program this small depends on libc, which shows that the executable does not contain everything it needs. The rest is loaded when the program starts.
+
+
+5. The job of the linker
+
+When we compile a C program, the compiler turns each source file into an object file. An object file has machine code, but whenever it uses a function or variable defined in another file, that reference is left unresolved because the compiler does not know where it will end up.
+
+The linker takes all the object files and the libraries and builds one executable from them. It does three main things. First, it resolves symbols, which means it matches every use of a function or variable with exactly one definition. If a definition is missing we get an undefined reference error, and if there are two we get a multiple definition error. Second, it relocates, which means it gives the code and data their final addresses and fixes every reference to use them. Third, it combines the code and data sections of all the files into a single executable file.
+
+The linker works at build time, before the program runs. It can link statically, which copies the library code into the executable, or dynamically, which only records the names of the shared libraries so they can be loaded later.
+
+
+6. The job of the loader
+
+The loader is the part of the operating system that gets an executable ready to run, and it works at run time, when we start the program. First it reads the headers of the executable file and copies the code and data into memory. Then it sets up the stack and the heap and passes the program its arguments and environment variables. After that it finds the shared libraries the program needs, such as libc, maps them into memory and resolves their symbols, and this part is done by the dynamic linker. Finally it jumps to the entry point of the program, and that is when the program really starts running.
+
+Putting it all together: the source code goes through the compiler and becomes object files, the linker joins them into an executable, and the loader puts that executable into memory and starts it.
